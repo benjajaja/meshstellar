@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% block body %}
-  <div id="map"></div>
+  <div id="map" data-center-lat="{{ map_center_lat }}" data-center-lng="{{ map_center_lng }}"></div>
   <aside id="sidebar" hidden>
     <button class="show" _="on click send showSidebar to body">{{- self::icon("menu")|safe ~}}</button>
     <div id="resizer"><div></div></div>
@@ -10,8 +10,8 @@
           <button class="settings" _="on click toggle .visible on #settings">{{- self::icon("cogs")|safe ~}}</button>
           <button class="hide" _="on click send hideSidebar to body">{{- self::icon("close")|safe ~}}</button>
 
-          <h1 id="node-header">Nodes</h1>
-          <div id="settings" data-default-max-age="{{ default_max_age_minutes }}">
+          <h1 id="node-header">{{ title }}</h1>
+          <div id="settings" data-default-max-age="{{ default_max_age_minutes }}" data-title="{{ title }}">
             <label for="max-age">Show last 1 hour</label>
             <input type="range" list="max-age-marks" min="0" max="7" step="1" id="max-age" name="tick" value="1" _="
                 on input put <datalist#max-age-marks option[value='${my.value}'] />'s innerHTML into <label[for='max-age'] />

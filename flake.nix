@@ -172,6 +172,24 @@
                     description = "Open browser on startup";
                   };
 
+                  title = lib.mkOption {
+                    type = lib.types.str;
+                    default = "Meshstellar";
+                    description = "Title shown in the node list header, followed by (online/total)";
+                  };
+
+                  map_center_lat = lib.mkOption {
+                    type = lib.types.float;
+                    default = 46.8182;
+                    description = "Latitude of the initial map view, until the map fits to the mesh (default: center of Switzerland)";
+                  };
+
+                  map_center_lng = lib.mkOption {
+                    type = lib.types.float;
+                    default = 8.2275;
+                    description = "Longitude of the initial map view, until the map fits to the mesh (default: center of Switzerland)";
+                  };
+
                   default_max_age_minutes = lib.mkOption {
                     type = lib.types.enum [ 30 60 180 360 720 1440 2880 ];
                     default = 2880;

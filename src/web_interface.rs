@@ -68,8 +68,14 @@ async fn index() -> impl IntoResponse {
         .ok()
         .and_then(|v| u32::try_from(v).ok())
         .unwrap_or(2880);
+    let config = get_config();
     into_response(&IndexTemplate {
         default_max_age_minutes,
+        title: config
+            .get_string("title")
+            .unwrap_or_else(|_| "Meshstellar".to_string()),
+        map_center_lat: config.get_float("map_center_lat").unwrap_or(46.8182),
+        map_center_lng: config.get_float("map_center_lng").unwrap_or(8.2275),
     })
 }
 

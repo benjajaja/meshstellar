@@ -314,7 +314,7 @@ function _refreshOnlineState() {
         }
     }
 
-    nodeHeader.innerText = "Lanzarote Meshtastic (" + onlineNodes + "/" + numNodes + ")";
+    nodeHeader.innerText = (document.getElementById('settings')?.dataset?.title || "Meshstellar") + " (" + onlineNodes + "/" + numNodes + ")";
 }
 
 const refreshOnlineState = debounce(_refreshOnlineState, 250);
@@ -342,7 +342,10 @@ function loadMap() {
         container: mapContainer,
         style: '/map/style.json',
         // Initial view until centerMap() fits the mesh once nodes have loaded
-        center: [-13.5477, 28.9630], // Arrecife, Lanzarote ([lng, lat])
+        center: [
+            parseFloat(mapContainer.dataset.centerLng) || 8.2275,
+            parseFloat(mapContainer.dataset.centerLat) || 46.8182,
+        ], // from config: map_center_lng / map_center_lat
         zoom: 4
     });
 

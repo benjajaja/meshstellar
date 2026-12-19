@@ -13,5 +13,10 @@ open_browser = true
 hide_private_messages = false
 # Default node time window in minutes (30, 60, 180, 360, 720, 1440, 2880); users can override in the UI
 default_max_age_minutes = 2880
+# Node list header, shown as "<title> (online/total)"
+title = "Meshstellar"
+# Initial map view until the map fits to the mesh (default: center of Switzerland)
+map_center_lat = 46.8182
+map_center_lng = 8.2275
 # if hosting pmtiles:
 # meshstellar_pmtiles_url = ""

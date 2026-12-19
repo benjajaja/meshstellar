@@ -77,7 +77,11 @@ fn build_config() -> Result<Config> {
         .set_default("open_browser", true)?
         .set_default("hide_private_messages", false)?
         .set_default("only_rf_packets", false)?
-        .set_default("default_max_age_minutes", 2880)?;
+        .set_default("default_max_age_minutes", 2880)?
+        .set_default("title", "Meshstellar")?
+        // Initial map view (before the map fits to the mesh): roughly the center of Switzerland
+        .set_default("map_center_lat", 46.8182)?
+        .set_default("map_center_lng", 8.2275)?;
 
     Ok(if let Some(config_file) =
         optional_config_file().and_then(|path: PathBuf| path.to_str().map(|s| s.to_owned()))
