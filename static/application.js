@@ -258,11 +258,11 @@ function animate() {
             if (!recentTx) {
                 recentNodes.delete(nodeId);
 
-                map.setFeatureState({ source: 'nodes', layers: ['node-symbols'], id: nodeId }, { 'age': null });
+                map.setFeatureState({ source: 'nodes', layers: ['node-circles', 'node-symbols'], id: nodeId }, { 'age': null });
             } else {
                 recentNodes.add(nodeId);
 
-                map.setFeatureState({ source: 'nodes', layers: ['node-symbols'], id: nodeId }, { 'age': age });
+                map.setFeatureState({ source: 'nodes', layers: ['node-circles', 'node-symbols'], id: nodeId }, { 'age': age });
             }
         }
     }
@@ -340,18 +340,19 @@ function loadMap() {
 
     map = new maplibregl.Map({
         container: mapContainer,
-        style: '/map/style.json'
+        style: '/map/style.json',
+        // Initial view until centerMap() fits the mesh once nodes have loaded
+        center: [-13.5477, 28.9630], // Arrecife, Lanzarote ([lng, lat])
+        zoom: 4
     });
 
-    let image = map.loadImage('/static/node-symbol.png');
     let arrowImage = map.loadImage('/static/arrow.png');
 
     map.once("load", async () => {
-        map.addImage('node-symbol', (await image).data, { sdf: true });
         map.addImage('arrow-symbol', (await arrowImage).data, { sdf: true });
     });
 
-    map.on('click', 'node-symbols', (e) => {
+    map.on('click', ['node-circles', 'node-symbols'], (e) => {
         if (e.features && e.features.length > 0) {
             const feature = e.features[0];
 

@@ -913,21 +913,42 @@ async fn style_json(web_config: State<WebConfig>) -> impl IntoResponse {
             "paint": {}
         }),
         json!({
+                "id": "node-circles",
+                "type": "circle",
+                "source": "nodes",
+                "paint": {
+                    // Grows briefly when a node has just transmitted (see animate() in application.js)
+                    "circle-radius": [
+                        "interpolate",
+                        ["linear"],
+                        ["coalesce", ["feature-state", "age"], 30],
+                        2,
+                        11,
+                        30,
+                        6
+                    ],
+                    "circle-color": "#E00000",
+                    "circle-stroke-color": "#fff",
+                    "circle-stroke-width": 2,
+                },
+        }),
+        json!({
                 "id": "node-symbols",
                 "type": "symbol",
                 "source": "nodes",
+                // Names are hidden when zoomed far out; the dots stay (see node-circles).
+                "minzoom": 11,
                 "layout": {
                     "symbol-z-order": "source",
+                    // Most recently updated nodes get label space first
+                    "symbol-sort-key": ["-", 0, ["get", "updated_at"]],
                     "text-field": ["get", "display_name"],
                     "text-font": [
                         "Noto Sans Medium",
                     ],
-                    "icon-image": "node-symbol",
-                    "icon-size": 0.3,
-                    "icon-overlap": "never",
-                    "icon-optional": true,
-                    "text-overlap": "cooperative",
-                    "text-radial-offset": 1,
+                    "text-overlap": "never",
+                    "text-padding": 2,
+                    "text-radial-offset": 0.8,
                     "text-size": 18,
                     "text-variable-anchor-offset": ["top", [0, 1], "bottom", [0, -1], "left", [1, 0], "right", [-1, 0]],
                     "text-justify": "auto",

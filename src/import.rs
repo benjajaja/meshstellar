@@ -24,7 +24,7 @@ use std::{collections::HashSet, time::Duration};
 use thiserror::Error;
 use tokio::time;
 use tokio_stream::{wrappers::IntervalStream, StreamExt};
-use tracing::{error, info, warn};
+use tracing::{info, warn};
 
 #[derive(Debug, Clone, Error)]
 #[error("Mesh packet processing error: {0}")]
