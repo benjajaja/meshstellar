@@ -289,7 +289,7 @@ function _refreshOnlineState() {
             const nodeId = node.dataset.nodeId;
             lastRxPerNode[nodeId] = nodeTime;
             const age = Math.abs(curDate - nodeTime);
-            const isOnline = age < 15 * 60;
+            const isOnline = age < 24 * 60 * 60;
             node.dataset.isOnline = isOnline;
             const isOld = maxAgeInMinutes != null && age > maxAgeInMinutes * 60;
 
