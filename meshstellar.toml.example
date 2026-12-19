@@ -11,5 +11,7 @@ database_url = "sqlite://meshstellar.db?mode=rwc"
 map_glyphs_url = "https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf"
 open_browser = true
 hide_private_messages = false
+# Default node time window in minutes (30, 60, 180, 360, 720, 1440, 2880); users can override in the UI
+default_max_age_minutes = 2880
 # if hosting pmtiles:
 # meshstellar_pmtiles_url = ""

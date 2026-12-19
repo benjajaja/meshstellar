@@ -63,7 +63,14 @@ struct AppState {
 }
 
 async fn index() -> impl IntoResponse {
-    into_response(&IndexTemplate {})
+    let default_max_age_minutes = get_config()
+        .get_int("default_max_age_minutes")
+        .ok()
+        .and_then(|v| u32::try_from(v).ok())
+        .unwrap_or(2880);
+    into_response(&IndexTemplate {
+        default_max_age_minutes,
+    })
 }
 
 const NODENUM_BROADCAST: u32 = 0xffffffff;

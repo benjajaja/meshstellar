@@ -76,7 +76,8 @@ fn build_config() -> Result<Config> {
         )?
         .set_default("open_browser", true)?
         .set_default("hide_private_messages", false)?
-        .set_default("only_rf_packets", false)?;
+        .set_default("only_rf_packets", false)?
+        .set_default("default_max_age_minutes", 2880)?;
 
     Ok(if let Some(config_file) =
         optional_config_file().and_then(|path: PathBuf| path.to_str().map(|s| s.to_owned()))

@@ -15,7 +15,9 @@ const GIT_VERSION: &str = env!("VERGEN_GIT_DESCRIBE");
 
 #[derive(Template)]
 #[template(path = "index.html")]
-pub(crate) struct IndexTemplate {}
+pub(crate) struct IndexTemplate {
+    pub default_max_age_minutes: u32,
+}
 
 #[derive(Template)]
 #[template(path = "_stats.html")]

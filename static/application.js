@@ -149,8 +149,9 @@ function getMaxAgeInMinutes() {
     } else {
         localStorage.removeItem('maxAge');
 
-        // Default to 60 minutes
-        return 60;
+        // Default comes from server config (default_max_age_minutes)
+        const configured = parseInt(document.getElementById('settings')?.dataset?.defaultMaxAge);
+        return isFinite(configured) ? configured : 2880;
     }
 }
 

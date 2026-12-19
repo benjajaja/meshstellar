@@ -172,6 +172,12 @@
                     description = "Open browser on startup";
                   };
 
+                  default_max_age_minutes = lib.mkOption {
+                    type = lib.types.enum [ 30 60 180 360 720 1440 2880 ];
+                    default = 2880;
+                    description = "Default time window (in minutes) for showing nodes, used until a user picks one in the UI";
+                  };
+
                   hide_private_messages = lib.mkOption {
                     type = lib.types.bool;
                     default = false;

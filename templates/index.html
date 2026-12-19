@@ -11,7 +11,7 @@
           <button class="hide" _="on click send hideSidebar to body">{{- self::icon("close")|safe ~}}</button>
 
           <h1 id="node-header">Nodes</h1>
-          <div id="settings">
+          <div id="settings" data-default-max-age="{{ default_max_age_minutes }}">
             <label for="max-age">Show last 1 hour</label>
             <input type="range" list="max-age-marks" min="0" max="7" step="1" id="max-age" name="tick" value="1" _="
                 on input put <datalist#max-age-marks option[value='${my.value}'] />'s innerHTML into <label[for='max-age'] />
