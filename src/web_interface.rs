@@ -210,6 +210,7 @@ fn node_update_stream(
                     properties.insert("display_name".to_string(), JsonValue::from(display_name));
                     properties.insert("long_name".to_string(), JsonValue::from(node.long_name.clone()));
                     properties.insert("updated_at".to_string(), JsonValue::from(node.updated_at as f64 / 1_000_000_000.0));
+                    properties.insert("role".to_string(), JsonValue::from(node.role));
 
                     Some(GeoJson::Feature(Feature {
                         geometry: Some(geometry),
@@ -933,7 +934,16 @@ async fn style_json(web_config: State<WebConfig>) -> impl IntoResponse {
                         30,
                         6
                     ],
-                    "circle-color": "#E00000",
+                    // Color by device role (config.proto Role enum)
+                    "circle-color": [
+                        "match",
+                        ["get", "role"],
+                        [2, 3, 4, 11], "#007FFF", // Azure: ROUTER, ROUTER_CLIENT, REPEATER, ROUTER_LATE
+                        [5, 6], "#7FFF00",        // Chartreuse: TRACKER, SENSOR
+                        8, "#808000",             // Olive: CLIENT_HIDDEN
+                        12, "#008080",            // Teal: CLIENT_BASE
+                        "#00A86B"                 // Jade: everything else (incl. unknown role)
+                    ],
                     "circle-stroke-color": "#fff",
                     "circle-stroke-width": 2,
                 },

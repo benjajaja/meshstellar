@@ -15,8 +15,8 @@
         let
           protobufs = pkgs.fetchgit {
             url = "https://github.com/meshtastic/protobufs.git";
-            rev = "4c4427c4a73c86fed7dc8632188bb8be95349d81";
-            hash = "sha256-t4LmJI4+sPD6t4gfNy0gqVnehpvim0rbqVARcMCpgAQ=";
+            rev = "65c3d2893dae5685ac835695d998d217d541bf6d";
+            hash = "sha256-lOjBpTo2HAynk5fXdJO3gDOCw/B3SP1MS4O1EG+90Mg=";
           };
         in {
         default = pkgs.rustPlatform.buildRustPackage {
@@ -25,7 +25,8 @@
           src = pkgs.lib.cleanSource ./.;
           cargoLock.lockFile = ./Cargo.lock;
 
-          nativeBuildInputs = [ pkgs.protobuf pkgs.git pkgs.sqlx-cli ];
+          nativeBuildInputs = [ pkgs.protobuf pkgs.git pkgs.sqlx-cli pkgs.pkg-config ];
+          buildInputs = [ pkgs.sqlite ];
 
           postUnpack = ''
             rm -rf $sourceRoot/protobufs
@@ -50,8 +51,8 @@
           let
             protobufs = pkgs.fetchgit {
               url = "https://github.com/meshtastic/protobufs.git";
-              rev = "4c4427c4a73c86fed7dc8632188bb8be95349d81";
-              hash = "sha256-t4LmJI4+sPD6t4gfNy0gqVnehpvim0rbqVARcMCpgAQ=";
+              rev = "65c3d2893dae5685ac835695d998d217d541bf6d";
+              hash = "sha256-lOjBpTo2HAynk5fXdJO3gDOCw/B3SP1MS4O1EG+90Mg=";
             };
           in {
             default = pkgs.mkShell {
