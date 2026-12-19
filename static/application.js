@@ -314,7 +314,7 @@ function _refreshOnlineState() {
         }
     }
 
-    nodeHeader.innerText = onlineNodes + " of " + numNodes + " online";
+    nodeHeader.innerText = "Lanzarote Meshtastic (" + onlineNodes + "/" + numNodes + ")";
 }
 
 const refreshOnlineState = debounce(_refreshOnlineState, 250);
