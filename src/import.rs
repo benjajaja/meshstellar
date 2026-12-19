@@ -37,7 +37,7 @@ async fn ensure_node_exists(
 ) -> anyhow::Result<()> {
     if packet.from != 0 && packet.from != 0xFFFFFFFF {
         let user_id = format!("!{:08x}", packet.from);
-        let rx_time = packet.rx_time as i64 * 1_000_000_000;
+        let rx_time = packet.rx_time.unwrap_or(0) as i64 * 1_000_000_000;
 
         let _result = sqlx::query!(
             "INSERT INTO nodes (node_id, user_id, last_rx_time, last_rx_snr, last_rx_rssi, last_hop_start, last_hop_limit, created_at, updated_at)
@@ -91,7 +91,7 @@ async fn process_mesh_packet(
                 mesh_packet_id
             ))))
         } else {
-            let rx_time_nanos = packet.rx_time as i64 * 1_000_000_000;
+            let rx_time_nanos = packet.rx_time.unwrap_or(0) as i64 * 1_000_000_000;
 
             let _ = sqlx::query!(
                 "UPDATE nodes
@@ -158,8 +158,8 @@ async fn fetch_mesh_repeat_and_node_exists(
     data: &proto::meshtastic::Data,
     raw_message_hash: &[u8],
 ) -> anyhow::Result<(i64, bool)> {
-    let range_start = (packet.rx_time as i64 - 3600) * 1_000_000_000;
-    let range_end = (packet.rx_time as i64 + 3600) * 1_000_000_000;
+    let range_start = (packet.rx_time.unwrap_or(0) as i64 - 3600) * 1_000_000_000;
+    let range_end = (packet.rx_time.unwrap_or(0) as i64 + 3600) * 1_000_000_000;
 
     let result : PacketStatus = sqlx::query_as!(
         PacketStatus,
@@ -276,7 +276,7 @@ async fn handle_neighbor_payload(
 
         for neighbor_node in neighbor_info.neighbors {
             if neighbor_node.node_id != 0 && neighbor_node.node_id != 0xFFFFFFFF {
-                let rx_time = packet.rx_time as i64 * 1_000_000_000;
+                let rx_time = packet.rx_time.unwrap_or(0) as i64 * 1_000_000_000;
 
                 // Insert neighbor relationship
                 let _ = sqlx::query!(
@@ -586,7 +586,7 @@ async fn create_packet(
     let request_id = none_if_default(data.request_id as i64);
     let reply_id = none_if_default(data.reply_id as i64);
     let emoji = none_if_default(data.emoji as i64);
-    let rx_time = packet.rx_time as i64 * 1_000_000_000;
+    let rx_time = packet.rx_time.unwrap_or(0) as i64 * 1_000_000_000;
 
     let result = sqlx::query_as!(
         ReturningId,
